@@ -38,7 +38,7 @@ cd OneText
 cargo run --release
 ```
 
-Requires **Rust 1.99 or newer** (the repository's `rust-toolchain.toml` selects it automatically with rustup).
+Requires **Rust 1.100 or newer** (the repository's `rust-toolchain.toml` selects it automatically with rustup).
 
 ### Building the Installer (Windows)
 
