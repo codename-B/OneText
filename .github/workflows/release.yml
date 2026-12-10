@@ -24,7 +24,7 @@ jobs:
         run: cargo build --release
         
       - name: Compile Installer
-        uses: Minionguyjpro/Inno-Setup-Action@v1.2.2
+        uses: Minionguyjpro/Inno-Setup-Action@v1.3.0
         with:
           path: installer/onetext.iss
           
