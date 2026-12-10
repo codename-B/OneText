@@ -45,7 +45,7 @@ actions!(global, [
 
 #[derive(Parser, Debug)]
 #[command(name = "OneText")]
-#[command(version = "0.2.1")]
+#[command(version = "0.2.2")]
 #[command(about = "A text editor", long_about = None)]
 struct Cli {
     /// Optional file to open on startup
@@ -127,7 +127,7 @@ fn main() {
             }
         });
 
-        let window = cx.open_window(options, move |window, cx| {
+        let open = cx.open_window(options, move |window, cx| {
             // Create the workspace view
             let workspace = cx.new(|cx| {
                 let mut ws = Workspace::new(window, cx, settings.clone());
@@ -218,13 +218,13 @@ fn main() {
 
             // Wrap in Root - this MUST be the top-level view in the window
             cx.new(|cx| Root::new(workspace.clone(), window, cx))
-        }).expect("Failed to create main window");
+        });
 
-        // Focus the workspace/editor after window is created
-        window.update(cx, |_root, _window, cx| {
-            // Root doesn't have focus_editor, so we need to access it through the workspace
-            // For now, just activate the window
-            cx.activate(true);
-        }).ok();
+        // open_window is asynchronous: activate the app once the window exists.
+        cx.spawn(async move |cx| {
+            let window = open.await.expect("Failed to create main window");
+            window.update(cx, |_root, _window, cx| cx.activate(true)).ok();
+        })
+        .detach();
     });
 }

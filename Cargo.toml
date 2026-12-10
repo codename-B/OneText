@@ -1,16 +1,16 @@
 [package]
 name = "onetext"
-version = "0.2.1"
+version = "0.2.2"
 edition = "2021"
 
 [dependencies]
 # GUI Engine & UI Framework
 # GPUI is published as the pinned `gpui-pre-*` snapshot family that
-# gpui-component 0.8 is built against; the versions must match exactly.
-gpui = { package = "gpui-pre", version = "=0.3.9" }
-gpui_platform = { package = "gpui-pre-platform", version = "=0.3.9" }
-gpui-component = "0.8.0"
-gpui-kit-assets = "0.8.0"
+# gpui-component 0.13 is built against; the versions must match exactly.
+gpui = { package = "gpui-pre", version = "=0.3.16" }
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.16" }
+gpui-component = "0.13.0"
+gpui-kit-assets = "0.13.0"
 
 # Data & Logic
 serde = { version = "1.0.228", features = ["derive"] }
@@ -43,6 +43,7 @@ winres = "0.1.12"
 
 [dev-dependencies]
 tempfile = "3.25"
+gpui = { package = "gpui-pre", version = "=0.3.16", features = ["test-support"] }
 
 [profile.release]
 opt-level = 3
@@ -50,7 +51,3 @@ lto = true
 codegen-units = 1
 strip = true
 panic = "abort"
-
-[patch.crates-io]
-# See patches/README.md: search panel re-selected its query on every keystroke.
-gpui-component = { path = "patches/gpui-component" }

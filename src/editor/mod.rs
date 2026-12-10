@@ -640,3 +640,35 @@ mod tests {
         assert_eq!(normalize_tabs("no tabs"), "no tabs");
     }
 }
+
+/// Regression test for the bug that made me vendor gpui-component 0.8:
+/// the search panel re-selected its query after every keystroke, so typing
+/// "abc" left the query as "c". If an upgrade brings it back, this fails.
+#[cfg(test)]
+mod search_regression {
+    use super::TextEditor;
+    use gpui::{AppContext as _, TestAppContext};
+    use gpui_component::Root;
+
+    #[gpui::test]
+    fn typing_in_search_panel_keeps_every_character(cx: &mut TestAppContext) {
+        cx.update(gpui_component::init);
+        let (editor, cx) = cx.add_window_view(|window, cx| {
+            let editor = cx.new(|cx| TextEditor::new(window, cx, "abc xyz c\n".repeat(50)));
+            Root::new(editor, window, cx)
+        });
+        let editor = editor.read_with(cx, |root, _| {
+            root.view().clone().downcast::<TextEditor>().unwrap()
+        });
+
+        cx.update(|window, cx| editor.update(cx, |e, cx| e.open_search(window, cx)));
+        cx.run_until_parked();
+        cx.simulate_input("abc");
+        cx.run_until_parked();
+
+        let query = editor.read_with(cx, |e, cx| {
+            e.input_state.read(cx).search_session().query.clone()
+        });
+        assert_eq!(query, "abc");
+    }
+}

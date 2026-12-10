@@ -394,7 +394,7 @@ impl Render for Workspace {
             .on_action(cx.listener(|this, _: &DecreaseFontSizeAction, _window, cx| this.decrease_font_size(cx)))
             .on_action(cx.listener(|this, _: &ResetFontSizeAction, _window, cx| this.reset_font_size(cx)))
             .on_action(cx.listener(|this, _: &ToggleLineNumbersAction, window, cx| this.toggle_line_numbers(window, cx)))
-            .on_scroll_wheel(cx.listener(|this, event: &ScrollWheelEvent, window, cx| {
+            .on_scroll(cx.listener(|this, event: &ScrollEvent, window, cx| {
                 if event.modifiers.control {
                     let dy = event.delta.pixel_delta(window.line_height()).y;
                     if dy > px(0.0) {

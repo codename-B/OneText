@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      # gpui-pre, gpui-pre-platform, gpui-component and gpui-kit-assets are
+      # pinned to each other and only build when bumped together.
+      gpui:
+        patterns:
+          - "gpui*"
+      cargo-minor:
+        update-types:
+          - minor
+          - patch
